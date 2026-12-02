@@ -2,7 +2,7 @@
 
 ## Development Environment Setup
 
-1. Ensure Go 1.23+ is installed
+1. Ensure Go 1.24+ is installed
 2. Install [Kind](https://kind.sigs.k8s.io/), [Skaffold](https://skaffold.dev/) and [Helm](https://helm.sh/docs/intro/install)
 3. Run `kind create cluster` to create a new Kubernetes cluster locally
 4. Add a `Secret` object to the cluster containing your Cronitor API key according to the [instructions](./README.md#instructions)
