@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   cronitor-kubernetes:
   - apiVersion: v1
+    appVersion: 0.9.2
+    created: "2026-12-03T07:03:31.67006095Z"
+    description: 'Helm chart to deploy the Cronitor Kubernetes agent to automatically
+      monitor your CronJobs '
+    digest: d6b360319edd3a4ec54770bfa1a2a5d6a09653db2a680965d8f38ddf11658100
+    name: cronitor-kubernetes
+    urls:
+    - https://github.com/cronitorio/cronitor-kubernetes/releases/download/cronitor-kubernetes-0.9.2/cronitor-kubernetes-0.9.2.tgz
+    version: 0.9.2
+  - apiVersion: v1
     appVersion: 0.9.1
     created: "2026-02-18T21:51:24.996062503Z"
     description: 'Helm chart to deploy the Cronitor Kubernetes agent to automatically
@@ -511,4 +521,4 @@ entries:
     urls:
     - https://github.com/cronitorio/cronitor-kubernetes/releases/download/cronitor-kubernetes-0.1.1/cronitor-kubernetes-0.1.1.tgz
     version: 0.1.1
-generated: "2026-02-18T21:51:24.996404485Z"
+generated: "2026-12-03T07:03:31.670634008Z"
