@@ -53,24 +53,15 @@ func TestRightBatchApiVersion(t *testing.T) {
 	}
 }
 
-func TestStopWatchingAll_WhenNotStarted(t *testing.T) {
-	// StopWatchingAll should not panic when stopper is nil
-	// This tests the nil check we added
-	coll := &CronJobCollection{
-		stopper: nil,
-	}
-
-	// This should not panic - just log a warning and return
-	defer func() {
-		if r := recover(); r != nil {
-			t.Errorf("StopWatchingAll panicked when stopper was nil: %v", r)
-		}
-	}()
-
+func TestStopWatchingAll_RunsOnceThenNoOp(t *testing.T) {
+	calls := 0
+	coll := &CronJobCollection{stopper: func() { calls++ }}
 	coll.StopWatchingAll()
-
-	// Verify stopper is still nil (wasn't set to something else)
+	coll.StopWatchingAll()
+	if calls != 1 {
+		t.Errorf("expected stopper to be called once, got %d", calls)
+	}
 	if coll.stopper != nil {
-		t.Error("stopper should remain nil after StopWatchingAll on unstarted collection")
+		t.Error("expected stopper to be nil after StopWatchingAll")
 	}
 }
