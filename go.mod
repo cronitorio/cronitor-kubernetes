@@ -1,6 +1,6 @@
 module github.com/cronitorio/cronitor-kubernetes
 
-go 1.21
+go 1.24
 
 replace github.com/cronitorio/cronitor-cli => github.com/jdotjdot/cronitor-cli v0.0.0-20201122001207-ff47a8dfbadf
 
