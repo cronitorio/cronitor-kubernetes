@@ -6,7 +6,7 @@ on:
 
 jobs:
   run_tests:
-    runs-on: ubuntu-latest
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     steps:
       - name: Install Go
         uses: actions/setup-go@v3
@@ -21,7 +21,7 @@ jobs:
     name: Push Docker image to Github Registry
     if: ${{ github.ref_name == 'main'}}
     needs: [run_tests]
-    runs-on: ubuntu-latest
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -76,7 +76,7 @@ jobs:
   publish_helm_chart:
     name: Create and publish Helm chart to Github pages
     needs: [create_docker_container]
-    runs-on: ubuntu-latest
+    runs-on: runs-on=${{ github.run_id }}/runner=2cpu-linux-x64
     if: ${{ github.ref_name == 'main' }}
     steps:
       - name: Checkout
